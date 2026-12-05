@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriScope | Multimodal Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">V</span><span>VERISCOPE<span class="brand-sub">MULTIMODAL INTELLIGENCE</span></span></a>
+    <span class="top-pill"><i></i> ANALYSIS SYSTEM ONLINE</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> TRUST THE SIGNAL, VERIFY THE STORY</div>
+      <h1>One story.<br><span>Multiple signals.</span></h1>
+      <p class="hero-copy">Examine image, video and audio evidence in one place. Surface measurable inconsistencies and understand what still needs expert review.</p>
+      <div class="hero-tags"><span>⌁ Image analysis</span><span>◉ Video analysis</span><span>♫ Audio analysis</span><span>✳ Evidence report</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head"><div><div class="kicker">01 / INPUT EVIDENCE</div><h2>Start an analysis</h2></div><span class="secure">⌑ LOCAL DEMO</span></div>
+      <form id="uploadForm">
+        <label class="dropzone" id="dropzone" for="mediaInput">
+          <input id="mediaInput" name="media" type="file" accept="image/*,video/*,audio/*,.mkv,.flac,.m4a">
+          <div class="upload-icon">↥</div>
+          <strong>Drop your media here</strong>
+          <span>or <em>browse files</em> from your device</span>
+          <small>IMAGE · VIDEO · AUDIO &nbsp; / &nbsp; MAX 250 MB</small>
+          <div id="fileName" class="file-name">No file selected</div>
+        </label>
+        <div class="form-bottom">
+          <p>Your file is processed by this app instance. Avoid uploading private or sensitive recordings.</p>
+          <button id="analyzeBtn" type="submit"><span>Run verification</span><b>↗</b></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="section-head"><div><div class="kicker">02 / ANALYSIS OUTPUT</div><h2>Verification report</h2></div><span class="report-id" id="reportId"></span></div>
+      <div class="summary-card">
+        <div><div class="kicker">ASSESSMENT</div><h3 id="overallStatus">Processing</h3><p id="summaryText"></p></div>
+        <div class="score-ring"><span>—</span><small>CONFIDENCE</small></div>
+      </div>
+      <div class="info-grid" id="mediaInfo"></div>
+      <div class="checks-wrap"><div class="kicker">MODEL & SIGNAL CHECKS</div><div id="checks"></div></div>
+      <div class="cross-card"><div class="kicker">CROSS-MODAL VERIFICATION</div><h3 id="crossStatus"></h3><p id="crossDetail"></p></div>
+      <div class="limitations"><strong>Read this before interpreting results</strong><ul id="limitations"></ul></div>
+      <a class="download" id="downloadReport" href="#">↓ Download JSON report</a>
+    </section>
+
+    <section class="bottom-note"><span>✳</span><p><b>Evidence over assumptions.</b> A model signal is not a verdict. VeriScope reports what was measured, what was not evaluated, and where uncertainty remains.</p></section>
+    <footer><span>VERISCOPE © 2026</span><span>BUILT FOR RESPONSIBLE MEDIA VERIFICATION</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
